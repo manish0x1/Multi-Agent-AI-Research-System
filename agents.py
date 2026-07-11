@@ -1,4 +1,5 @@
 from dotenv import load_dotenv
+import streamlit as st
 
 from langchain.agents import create_agent
 from langchain_mistralai import ChatMistralAI
@@ -20,7 +21,8 @@ load_dotenv()
 
 llm = ChatMistralAI(
     model="mistral-small-latest",
-    temperature=0
+    api_key=st.secrets["MISTRAL_API_KEY"],
+    temperature=0,
 )
 
 # ----------------------------------
