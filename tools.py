@@ -8,6 +8,10 @@ from rich import print
 load_dotenv()
 import streamlit as st
 
+
+
+st.write("Tavily Key Loaded:", bool(st.secrets.get("TAVILY_API_KEY")))
+
 tavily = TavilyClient(
     api_key=st.secrets["TAVILY_API_KEY"]
 )

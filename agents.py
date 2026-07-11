@@ -9,6 +9,8 @@ from langchain_core.output_parsers import StrOutputParser
 
 from tools import web_search, scrape_url
 
+
+
 # ----------------------------------
 # Load Environment Variables
 # ----------------------------------
@@ -19,6 +21,9 @@ load_dotenv()
 # Model Setup
 # ----------------------------------
 
+
+
+st.write("Mistral Key Loaded:", bool(st.secrets.get("MISTRAL_API_KEY")))
 llm = ChatMistralAI(
     model="mistral-small-latest",
     api_key=st.secrets["MISTRAL_API_KEY"],
